@@ -67,6 +67,12 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod()));
 
 // ──────────────────────────────
+// Health Checks
+// ──────────────────────────────
+builder.Services.AddHealthChecks()
+    .AddCheck("self", () => Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult.Healthy());
+
+// ──────────────────────────────
 // HTTP Client for pinging
 // ──────────────────────────────
 builder.Services.AddHttpClient("PingClient", client =>
@@ -135,5 +141,6 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
